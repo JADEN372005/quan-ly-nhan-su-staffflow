@@ -1,0 +1,7 @@
+Thông tin tài khoản Admin mặc định của hệ thống StaffFlow:
+
+Họ và tên: Administrator
+Email đăng nhập: admin@company.com
+Mật khẩu: admin123
+
+Lưu ý: Bạn cần truy cập đường dẫn http://localhost/websitecuatona/khoi_tao_db.php trên trình duyệt để ghi nhận tài khoản này vào Cơ sở dữ liệu.

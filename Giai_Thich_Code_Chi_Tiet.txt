@@ -1,0 +1,64 @@
+BÁO CÁO GIẢI THÍCH CHI TIẾT MÃ NGUỒN (SOURCE CODE) DỰ ÁN STAFFFLOW
+
+Dưới đây là phần giải thích chi tiết chức năng của các đoạn mã, các hàm (function), và cấu trúc giao diện được sử dụng trong từng tệp tin của hệ thống quản lý nhân sự StaffFlow.
+
+==================================================
+PHẦN 1: THƯ MỤC CỐT LÕI (INCLUDES)
+==================================================
+
+1. File: `includes/ket_noi_db.php`
+* Mục đích: Kết nối từ mã nguồn PHP tới cơ sở dữ liệu MySQL bằng chuẩn PDO.
+* Cấu trúc chính:
+  - Khởi tạo `PDO` kết nối an toàn với cơ chế bắt lỗi ngoại lệ (PDO::ERRMODE_EXCEPTION).
+  - Tích hợp kiểm tra nếu chưa cài đặt CSDL thì hiển thị màn hình hướng dẫn chạy khoi_tao_db.php.
+
+2. File: `includes/du_lieu.php`
+* Mục đích: Lấy dữ liệu động từ CSDL và định nghĩa các hàm dùng chung.
+* Các hàm quan trọng:
+  - `formatVND($amount)`: Định dạng số nguyên thành chuỗi tiền tệ VNĐ (ví dụ: 30.000.000đ).
+  - `getProgress($raised, $goal)`: Tính tiến độ KPI hoàn thành dựa trên tỉ lệ tổng tiền nhận được trên mức lương cơ bản (hoặc tỷ lệ hoàn thành KPI thực tế).
+* Xử lý dữ liệu:
+  - Truy vấn lấy danh sách phòng ban từ bảng `phong_ban`.
+  - Truy vấn lấy danh sách nhân viên từ bảng `nhan_vien` kết hợp tính toán số tiền đã nhận và số lần chi trả thực tế từ bảng `lich_su_luong_thuong` để cập nhật hiển thị đồng bộ.
+
+3. File: `includes/xu_ly_logic.php`
+* Mục đích: Xử lý logic nghiệp vụ và tiếp nhận các yêu cầu gửi đi từ form chi trả lương/thưởng.
+* Logic quan trọng:
+  - Khởi tạo session (`session_start()`).
+  - Xử lý gửi Form Chi trả Lương/Thưởng (`btnChiTra`): kiểm tra thông tin, thực hiện thêm bản ghi giao dịch mới vào bảng `lich_su_luong_thuong`, đồng thời cập nhật tổng tiền thưởng đã nhận (`tong_luong_thuong_da_nhan`) và số lần thưởng (`so_lan_nhan_luong_thuong`) của nhân viên trong bảng `nhan_vien`.
+  - Làm sạch dữ liệu đầu vào bằng `htmlspecialchars` và `trim` để chống tấn công XSS.
+
+4. File: `includes/dau_trang.php` & `includes/cuoi_trang.php`
+* Mục đích: Thanh điều hướng dùng chung chứa thanh tìm kiếm nhân sự, danh sách phòng ban và menu quản trị Admin cùng chân trang chứa Popup chi tiết nhân sự (Modal).
+* CSS/JS Bootstrap:
+  - Sử dụng class `glass-nav` tạo hiệu ứng mờ nền kính đặc trưng (Glassmorphism).
+  - Modal `#project-details-modal` hiển thị toàn bộ thông tin chi tiết của nhân viên được chọn mà không cần tải lại trang.
+
+==================================================
+PHẦN 2: CÁC TRANG CHỨC NĂNG CHÍNH
+==================================================
+
+5. File: `index.php` (Admin Dashboard)
+* Mục đích: Trung tâm điều hành hiển thị 5 thẻ chỉ số thống kê quan trọng, 2 biểu đồ Chart.js và danh sách nhân sự.
+* Biểu đồ:
+  - Biểu đồ Bar thể hiện số lượng nhân sự phân bố theo phòng ban.
+  - Biểu đồ Doughnut thể hiện tỉ lệ phần trạng quỹ lương cơ bản phân bổ giữa các phòng ban.
+* Danh sách nhân sự: Hiển thị dạng thẻ (card) cao cấp với ảnh đại diện, email, chức vụ, thanh tiến độ KPI, lương cơ bản, ngày phép, nhãn "Xuất sắc", cùng các nút Sửa/Xóa.
+
+6. File: `them_nhan_vien.php` & `sua_nhan_vien.php`
+* Mục đích: Thêm mới và cập nhật hồ sơ thông tin nhân viên trong bảng `nhan_vien`.
+* Xử lý tệp tin: Cho phép chọn upload ảnh chân dung nhân viên. Nếu để trống ảnh, hệ thống tự động sinh ảnh avatar chữ chuyên nghiệp qua API UI-Avatars.
+* Ràng buộc: Chỉ những Admin đã đăng nhập mới có quyền truy cập hai trang này.
+
+7. File: `xoa_nhan_vien.php`
+* Mục đích: Xóa tài khoản nhân viên khỏi hệ thống.
+* Ràng buộc: Tự động xóa ảnh đại diện tương ứng trên thư mục server để giải phóng bộ nhớ. Khi xóa nhân viên, nhờ cấu trúc khoá ngoại CASCADE, các giao dịch lương thưởng liên quan trong bảng `lich_su_luong_thuong` cũng tự động được dọn dẹp sạch sẽ.
+
+8. File: `lich_su_chi_tra.php` (Lịch sử chi trả)
+* Mục đích: Cho phép Admin xem lại toàn bộ lịch sử chi trả lương thưởng mà chính mình đã thực hiện.
+* Kỹ thuật SQL:
+  - Sử dụng phép nối bảng `JOIN` giữa `lich_su_luong_thuong` và `nhan_vien` để lấy thông tin chi tiết của nhân sự nhận tiền một cách chính xác nhất.
+  - Phân loại hình thức giao dịch gồm "Admin duyệt" hoặc "Tự động" qua checkbox ẩn danh cũ.
+
+9. File: `khoi_tao_db.php`
+* Mục đích: Tạo cấu trúc CSDL tiếng Việt và nạp dữ liệu mẫu ban đầu để kiểm thử hệ thống.

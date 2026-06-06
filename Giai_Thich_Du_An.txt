@@ -1,0 +1,66 @@
+TỔNG QUAN DỰ ÁN: HỆ THỐNG QUẢN TRỊ & ĐIỀU HÀNH NHÂN SỰ CAO CẤP (STAFFFLOW)
+(Cập nhật mới nhất: Bổ sung chức năng Quản lý Nhân sự, Quỹ lương & Vẽ biểu đồ trực quan - Phiên bản Việt hóa toàn diện)
+
+1. MỤC TIÊU DỰ ÁN
+Dự án này là hệ thống Quản trị & Điều hành nhân sự cao cấp (StaffFlow) dành cho Admin doanh nghiệp. Mục đích của dự án là quản lý thông tin nhân viên, cơ cấu tổ chức theo phòng ban, theo dõi quỹ lương cơ bản, ngày phép và ghi nhận lịch sử chi trả lương thưởng, phụ cấp, KPI định kỳ. Trang web được thiết kế chú trọng vào trải nghiệm người dùng (UX/UI) hiện đại theo phong cách Glassmorphism, tạo sự trực quan, cao cấp và chuyên nghiệp. Tất cả cấu trúc tệp tin và cơ sở dữ liệu đã được Việt hóa 100% để đảm bảo tính nhất quán và dễ tiếp cận.
+
+2. CÔNG NGHỆ SỬ DỤNG
+- Frontend (Giao diện): HTML5, CSS3, JavaScript thuần. Sử dụng Bootstrap 5 để đảm bảo hiển thị phản hồi tốt (responsive) trên mọi thiết bị. Xu hướng thiết kế Glassmorphism (hiệu ứng kính mờ).
+- Thư viện biểu đồ: Chart.js để vẽ các biểu đồ thống kê cơ cấu phòng ban và phân bổ quỹ lương cơ bản.
+- Backend (Xử lý máy chủ): Ngôn ngữ lập trình PHP thuần.
+- Cơ sở dữ liệu (Database): MySQL (thông qua môi trường XAMPP cục bộ) sử dụng PDO PHP để kết nối an toàn.
+- Khác: Thư viện icon FontAwesome, Google Fonts (Outfit & Plus Jakarta Sans), API UI-Avatars để sinh avatar tự động từ họ tên tiếng Việt.
+
+3. CẤU TRÚC KIẾN TRÚC & TỆP TIN MÔ ĐUN
+Dự án được xây dựng theo mô hình module hoá, phân chia rõ ràng để dễ dàng bảo trì và mở rộng:
+- /includes/: Chứa các thành phần cốt lõi dùng chung.
+  + ket_noi_db.php: Xử lý kết nối an toàn với cơ sở dữ liệu MySQL bằng chuẩn PDO.
+  + dau_trang.php & cuoi_trang.php: Giao diện thanh điều hướng và chân trang dùng chung.
+  + xu_ly_logic.php: Nơi chứa các hàm xử lý dữ liệu lõi, xử lý gửi form chi trả lương/thưởng cho nhân viên.
+  + du_lieu.php: Trực tiếp lấy dữ liệu "sống" từ cơ sở dữ liệu MySQL.
+  + du_lieu_mau.php: Nơi chứa mảng dữ liệu dự phòng phục vụ riêng cho việc cài đặt ban đầu.
+- /assets/: Chứa file CSS tuỳ chỉnh (style.css), JavaScript (script.js) điều khiển hiệu ứng cuộn, và popup chi tiết nhân sự.
+- index.php: Trang chủ Dashboard hiển thị thống kê tổng quan (Tổng nhân sự, Quỹ lương cơ bản, Lương đã chi trả, KPI trung bình, Số nhân sự xuất sắc) và 2 biểu đồ Chart.js cùng danh sách nhân viên.
+- them_nhan_vien.php: Trang cho phép Admin thêm nhân sự mới vào hệ thống (Họ tên, Email, Chức vụ, Phòng ban, Lương cơ bản, Số ngày phép, Avatar).
+- sua_nhan_vien.php: Trang cập nhật thông tin nhân sự đã tồn tại.
+- xoa_nhan_vien.php: File xử lý xóa nhân sự an toàn khỏi cơ sở dữ liệu.
+- phong_ban.php: Trang hiển thị và lọc danh sách nhân sự theo phòng ban được chọn.
+- lich_su_chi_tra.php: Trang lịch sử chi trả lương thưởng, phụ cấp cho nhân sự.
+- dang_nhap.php, dang_ky.php, dang_xuat.php: Các file xác thực tài khoản Admin quản trị.
+- khoi_tao_db.php: Công cụ khởi tạo và "làm sạch" CSDL tự động trong cơ sở dữ liệu quan_ly_nhan_su.
+
+4. TÍNH NĂNG NỔI BẬT
+
+A. Bảng Điều khiển Dashboard & Biểu đồ Trực quan (index.php)
+- Chỉ số thống kê (Stats): Tổng hợp tự động các số liệu về tổng số nhân viên, tổng quỹ lương cơ bản, tổng tiền lương thưởng đã chi, hiệu suất KPI trung bình và số ngày phép.
+- Biểu đồ tương tác (Chart.js): 2 biểu đồ cột và hình tròn hiển thị cơ cấu số lượng nhân sự theo từng phòng ban và phân bổ quỹ lương cơ bản của các phòng ban.
+- Tìm kiếm & Lọc: Hỗ trợ tìm kiếm nhân sự theo tên/chức vụ và lọc nhanh theo từng phòng ban (IT, HR, Sales, Marketing, Finance).
+
+B. Pop-up Chi Tiết Hồ Sơ Nhân Sự (Modal)
+- Xem thông tin nhanh: Khi click vào nhân viên, một modal chi tiết hiển thị hồ sơ cá nhân, chức vụ, email liên hệ, tiến độ KPI, lương cơ bản, số lần nhận thưởng và ngày phép còn lại.
+- Tích hợp chi trả nhanh: Tích hợp nút trả lương/chi thưởng trực tiếp từ popup để mở form thanh toán.
+
+C. Quản lý Tài khoản Admin (Authentication)
+- Đăng nhập (dang_nhap.php) và Đăng ký (dang_ky.php) dành cho ban quản trị hệ thống. Mật khẩu được mã hóa bảo mật bằng Bcrypt.
+- Chỉ Admin đã đăng nhập mới thấy các nút điều khiển Thêm, Sửa, Xóa nhân sự và Lịch sử chi trả.
+
+D. Thêm & Chỉnh Sửa Nhân Sự (CRUD)
+- Tải tệp tin (File Upload): Hỗ trợ upload ảnh đại diện cho nhân sự, kiểm soát kích thước và định dạng ảnh nghiêm ngặt.
+- Tự sinh avatar: Nếu không tải ảnh lên, hệ thống sẽ tự động dùng API UI-Avatars để sinh avatar chữ chuyên nghiệp dựa trên tên của nhân sự.
+
+E. Lịch sử Chi Trả Lương Thưởng (lich_su_chi_tra.php)
+- Theo dõi lịch sử: Liệt kê chi tiết các giao dịch chi lương/thưởng bao gồm thời gian, nhân sự nhận, số tiền, ghi chú/lý do chi trả và hình thức duyệt (Admin duyệt hoặc Tự động).
+- Bảng vinh danh cấp độ quản trị: Đánh giá cấp độ của admin (Quản trị viên Cao cấp / Quản trị viên) dựa trên số lượt duyệt chi trả lương thưởng.
+
+5. CẤU TRÚC CƠ SỞ DỮ LIỆU (MYSQL)
+Hệ thống sử dụng cấu trúc bảng đã được Việt hóa hoàn toàn sang tiếng Việt:
+- `tai_khoan_admin`: Lưu tài khoản Admin (id, ho_ten, email, mat_khau, ngay_tao).
+- `phong_ban`: Lưu danh sách phòng ban (ma_phong_ban, ten_phong_ban).
+- `nhan_vien`: Lưu thông tin nhân sự (id, ma_phong_ban, ho_ten, chuc_vu, email, anh_dai_dien, luong_co_ban, tong_luong_thuong_da_nhan, so_lan_nhan_luong_thuong, ngay_phep_con_lai, nhan_vien_xuat_sac).
+- `lich_su_luong_thuong`: Lưu lịch sử giao dịch chi trả (id, nhan_vien_id, admin_id, so_tien, ten_admin_thuc_hien, ghi_chu, chi_tra_tu_dong, ngay_giao_dich).
+
+6. HƯỚNG PHÁT TRIỂN TƯƠNG LAI
+- Tích hợp hệ thống chấm công tự động bằng vân tay/khuôn mặt.
+- Xuất báo cáo tài chính quỹ lương và KPI nhân sự ra file PDF/Excel.
+- Thiết lập quy trình phê duyệt ngày phép trực tuyến đa cấp độ.
+- Tích hợp thông báo nội bộ qua Slack/Telegram khi có nhân sự mới hoặc chi thưởng.

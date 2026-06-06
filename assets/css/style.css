@@ -1,0 +1,416 @@
+:root {
+    /* Màu sắc chủ đạo Đỏ san hô */
+    --primary-color: #0984e3;
+    /* Màu khi di chuột qua màu chủ đạo */
+    --primary-hover: #74b9ff;
+    /* Màu vàng/cam nhạt bổ trợ */
+    --primary-soft: #dfe6e9;
+    /* Màu tối phụ của văn bản và nút */
+    --secondary-color: #2f3542;
+    /* Màu tối chính cho nền và tiêu đề */
+    --dark-color: #1e272e;
+    /* Màu nền xám nhạt */
+    --light-bg: #f1f2f6;
+    /* Màu chữ văn bản chính */
+    --text-main: #2f3542;
+    /* Màu chữ phụ nhạt */
+    --text-muted: #747d8c;
+    /* Bo góc lớn cho các khối */
+    --radius-lg: 20px;
+    /* Bóng đổ dịu nhẹ ban đầu */
+    --shadow-soft: 0 10px 30px rgba(0,0,0,0.05);
+    /* Bóng đổ khi rê chuột qua */
+    --shadow-hover: 0 20px 40px rgba(0,0,0,0.1);
+    
+    /* Ghi đè màu gốc của Bootstrap */
+    --bs-primary: #0984e3;
+    /* Định nghĩa dạng RGB của màu chủ đạo */
+    --bs-primary-rgb: 9, 132, 227;
+    /* Ghi đè phông chữ mặc định của Bootstrap */
+    --bs-body-font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Ép kiểu màu chuẩn cho các class Bootstrap phòng khi CSS Var bị lỗi */
+.text-primary { 
+    /* Áp dụng màu chữ chính */
+    color: var(--primary-color) !important; 
+}
+.bg-primary { 
+    /* Áp dụng màu nền chính */
+    background-color: var(--primary-color) !important; 
+}
+.btn-primary { 
+    /* Đặt màu nền cho nút primary */
+    background-color: var(--primary-color) !important; 
+    /* Đặt màu viền cho nút primary */
+    border-color: var(--primary-color) !important;
+    /* Đặt màu chữ là trắng */
+    color: white !important;
+}
+.btn-primary:hover {
+    /* Đổi màu nền nút khi rê chuột qua */
+    background-color: var(--primary-hover) !important;
+    /* Đổi màu viền nút khi rê chuột qua */
+    border-color: var(--primary-hover) !important;
+}
+.btn-outline-primary {
+    /* Đặt màu chữ cho nút viền */
+    color: var(--primary-color) !important;
+    /* Đặt màu viền cho nút viền */
+    border-color: var(--primary-color) !important;
+}
+.btn-outline-primary:hover {
+    /* Đổi màu nền khi hover nút viền */
+    background-color: var(--primary-color) !important;
+    /* Đổi màu chữ sang trắng khi hover nút viền */
+    color: white !important;
+}
+
+/* Sửa lỗi chữ Navbar bị trắng */
+.nav-link {
+    /* Đặt màu chữ liên kết navigation */
+    color: var(--text-main) !important;
+    /* Đặt độ đậm phông chữ liên kết */
+    font-weight: 500;
+}
+.nav-link:hover {
+    /* Đổi màu chữ liên kết navbar khi rê chuột */
+    color: var(--primary-color) !important;
+}
+
+html {
+    /* Tạo hiệu ứng cuộn trang mượt mà */
+    scroll-behavior: smooth;
+    /* Khoảng cách đệm đầu trang khi cuộn tới phần neo link */
+    scroll-padding-top: 90px;
+}
+
+body {
+    /* Áp dụng phông chữ Plus Jakarta Sans cho toàn trang */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    /* Áp dụng màu chữ chính toàn thân */
+    color: var(--text-main);
+    /* Độ giãn dòng văn bản */
+    line-height: 1.6;
+    /* Đặt màu nền chủ đạo toàn trang */
+    background-color: var(--light-bg);
+    /* Ẩn thanh cuộn ngang khi nội dung tràn */
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    /* Áp dụng phông chữ Outfit cho các thẻ tiêu đề */
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Glassmorphism Navbar */
+.glass-nav {
+    /* Đặt nền mờ trong suốt */
+    background: rgba(255, 255, 255, 0.85) !important;
+    /* Hiệu ứng mờ nền kính phía sau */
+    backdrop-filter: blur(12px);
+    /* Hiệu ứng mờ nền kính phía sau cho Safari */
+    -webkit-backdrop-filter: blur(12px);
+    /* Đường viền mờ phía dưới */
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    /* Khoảng cách đệm dọc */
+    padding: 15px 0;
+    /* Hiệu ứng chuyển động mượt mà cho thuộc tính */
+    transition: all 0.3s ease;
+}
+
+.glass-nav.scrolled {
+    /* Giảm đệm dọc khi cuộn xuống */
+    padding: 10px 0;
+    /* Tăng độ mờ nền khi cuộn trang */
+    background: rgba(255, 255, 255, 0.95) !important;
+    /* Đổ bóng nhẹ phía dưới navbar khi cuộn */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.text-gradient {
+    /* Tạo dải màu nền chuyển từ đỏ sang hồng */
+    background: linear-gradient(45deg, var(--primary-color), #ff9ff3);
+    /* Cắt dải màu theo biên chữ */
+    -webkit-background-clip: text;
+    /* Làm trong suốt ruột chữ để hiện dải màu nền */
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-icon {
+    /* Độ rộng biểu tượng thương hiệu */
+    width: 40px;
+    /* Chiều cao biểu tượng thương hiệu */
+    height: 40px;
+    /* Nền màu chủ đạo */
+    background: var(--primary-color);
+    /* Màu icon là trắng */
+    color: white;
+    /* Bo góc biểu tượng */
+    border-radius: 12px;
+    /* Hiển thị dạng flexbox */
+    display: flex;
+    /* Căn giữa theo chiều dọc */
+    align-items: center;
+    /* Căn giữa theo chiều ngang */
+    justify-content: center;
+    /* Kích thước icon */
+    font-size: 1.2rem;
+}
+
+.search-form {
+    /* Chiều rộng tối đa của ô tìm kiếm */
+    max-width: 400px;
+    /* Chiều rộng chiếm tối đa khung chứa */
+    width: 100%;
+}
+
+.search-form input:focus {
+    /* Ẩn bóng mờ mặc định khi click focus ô input */
+    box-shadow: none;
+    /* Giữ màu viền nhẹ nhàng khi focus */
+    border-color: #dee2e6;
+}
+
+.btn-login {
+    /* Độ rộng viền nút đăng nhập */
+    border-width: 2px;
+    /* Màu chữ nút đăng nhập */
+    color: var(--primary-color);
+    /* Màu viền nút đăng nhập */
+    border-color: var(--primary-color);
+}
+.btn-login:hover {
+    /* Đổi nền thành màu chủ đạo khi hover */
+    background: var(--primary-color);
+    /* Đổi viền thành màu chủ đạo khi hover */
+    border-color: var(--primary-color);
+}
+
+.btn-create-camp {
+    /* Đặt màu nền cho nút tạo chiến dịch */
+    background: var(--primary-color);
+    /* Ẩn viền mặc định */
+    border: none;
+}
+.btn-create-camp:hover {
+    /* Đổi nền khi hover */
+    background: var(--primary-hover);
+    /* Hiệu ứng dịch chuyển nhẹ lên trên khi hover */
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero-container {
+    /* Chiều cao tối thiểu của khu vực Hero */
+    min-height: 600px;
+    /* Màu nền vàng nhạt */
+    background: #fff9e6;
+}
+
+.hero-image-col {
+    /* Định vị tuyệt đối ảnh */
+    position: absolute;
+    /* Căn sát lề phải */
+    right: 0;
+    /* Căn sát lề trên */
+    top: 0;
+    /* Chiều cao chiếm 100% cột */
+    height: 100%;
+    /* Chiều rộng chiếm 50% ngang màn hình */
+    width: 50%;
+}
+
+@media (max-width: 991px) {
+    .hero-image-col {
+        /* Đổi sang định vị tương đối trên mobile */
+        position: relative;
+        /* Chiều rộng chiếm toàn bộ */
+        width: 100%;
+        /* Chiều cao cố định 300px trên mobile */
+        height: 300px;
+    }
+}
+
+.hero-overlay {
+    /* Định vị tuyệt đối cho lớp phủ ảnh */
+    position: absolute;
+    /* Căn sát lề trên */
+    top: 0;
+    /* Căn sát lề trái */
+    left: 0;
+    /* Chiều rộng 100% */
+    width: 100%;
+    /* Chiều cao 100% */
+    height: 100%;
+    /* Dải màu chuyển dần sang trong suốt từ trái qua phải */
+    background: linear-gradient(90deg, #fff9e6 0%, rgba(255,249,230,0) 100%);
+}
+
+@media (max-width: 991px) {
+    .hero-overlay {
+        /* Dải màu chuyển từ dưới lên trên đối với màn hình mobile */
+        background: linear-gradient(0deg, #fff9e6 0%, rgba(255,249,230,0) 100%);
+    }
+}
+
+/* Trust Indicators */
+.trust-indicators {
+    /* Nền trắng cho phần chỉ số uy tín */
+    background: white;
+}
+
+.trust-item h2 {
+    /* Phông chữ cho số liệu thống kê */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    /* Thu hẹp khoảng cách chữ */
+    letter-spacing: -1px;
+}
+
+/* Project Cards */
+.project-card {
+    /* Hiệu ứng chuyển động mượt mà khi hover có độ nảy */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Đường viền siêu mờ */
+    border: 1px solid rgba(0,0,0,0.03) !important;
+}
+
+.project-card:hover {
+    /* Dịch thẻ card lên 10px khi rê chuột */
+    transform: translateY(-10px);
+    /* Đổ bóng đậm hơn tạo chiều sâu khi rê chuột */
+    box-shadow: var(--shadow-hover) !important;
+}
+
+.project-img {
+    /* Chiều cao hình ảnh dự án */
+    height: 220px;
+    /* Hiệu ứng phóng to mượt mà */
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-img {
+    /* Phóng to ảnh nhẹ 1.05 lần khi rê chuột vào card */
+    transform: scale(1.05);
+}
+
+.project-title a {
+    /* Hiệu ứng chuyển màu chữ mượt */
+    transition: color 0.2s;
+    /* Hiển thị dạng khối dòng có giới hạn */
+    display: -webkit-box;
+    /* Giới hạn hiển thị tối đa 2 dòng chữ */
+    -webkit-line-clamp: 2;
+    /* Hướng hộp dòng theo chiều dọc */
+    -webkit-box-orient: vertical;
+    /* Ẩn phần chữ tràn quá 2 dòng */
+    overflow: hidden;
+}
+
+.project-title a:hover {
+    /* Đổi màu chữ tiêu đề sang màu đỏ khi hover */
+    color: var(--primary-color) !important;
+}
+
+/* Filters */
+.filter-buttons button {
+    /* Hiệu ứng chuyển động cho các nút lọc */
+    transition: all 0.3s;
+}
+.filter-buttons button.active {
+    /* Đổi màu nền nút active sang màu tối */
+    background: var(--dark-color) !important;
+    /* Màu chữ trắng cho nút active */
+    color: white !important;
+    /* Đổi viền sang màu tối */
+    border-color: var(--dark-color) !important;
+}
+
+/* Modal / Forms */
+.btn-amount {
+    /* Viền nút nhập tiền gợi ý */
+    border: 2px solid #e0e0e0;
+    /* Nền trắng */
+    background: white;
+    /* Màu chữ chính */
+    color: var(--text-main);
+    /* Bo góc nút */
+    border-radius: 12px;
+    /* Đệm lề trên dưới */
+    padding: 12px 0;
+    /* Độ đậm chữ */
+    font-weight: 600;
+    /* Hiệu ứng hover mượt */
+    transition: all 0.2s;
+    /* Chiều rộng tối đa */
+    width: 100%;
+}
+
+.btn-amount:hover, .btn-amount.active {
+    /* Đổi màu viền sang màu chủ đạo khi hover/active */
+    border-color: var(--primary-color);
+    /* Đổi nền sang màu hồng mờ khi hover/active */
+    background: rgba(255, 71, 87, 0.05);
+    /* Đổi màu chữ sang màu chủ đạo khi hover/active */
+    color: var(--primary-color);
+}
+
+.btn-submit-donate {
+    /* Màu nền cho nút quyên góp */
+    background: var(--primary-color);
+    /* Ẩn viền mặc định */
+    border: none;
+    /* Tạo chuyển động mượt mà cho hiệu ứng dịch chuyển và đổ bóng */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-submit-donate:hover {
+    /* Đổi nền khi hover nút */
+    background: var(--primary-hover);
+    /* Dịch nút lên nhẹ 2px */
+    transform: translateY(-2px);
+    /* Tạo bóng đổ màu hồng đặc trưng của nút quyên góp */
+    box-shadow: 0 8px 20px rgba(255, 71, 87, 0.3);
+}
+
+.custom-alert {
+    /* Ghim cố định cảnh báo nổi trên màn hình */
+    position: fixed;
+    /* Cách mép trên 100px dưới navbar */
+    top: 100px;
+    /* Cách mép phải 20px */
+    right: 20px;
+    /* Đảm bảo hiển thị trên mọi phần tử */
+    z-index: 1060;
+    /* Chiều rộng tối thiểu của hộp alert */
+    min-width: 320px;
+    /* Bóng mờ quanh viền alert */
+    box-shadow: var(--shadow-hover);
+    /* Không dùng viền mặc định */
+    border: none;
+    /* Bo góc tròn */
+    border-radius: 12px;
+}
+
+.letter-spacing-2 {
+    /* Độ rộng giãn giữa các chữ */
+    letter-spacing: 2px;
+}
+
+.grayscale {
+    /* Đổi các màu ảnh logo thành tông xám trắng */
+    filter: grayscale(100%);
+    /* Hiệu ứng chuyển màu mượt mà */
+    transition: filter 0.3s;
+}
+.grayscale:hover {
+    /* Khôi phục màu gốc khi rê chuột vào */
+    filter: grayscale(0%);
+}
+
+.w-20px {
+    /* Đặt chiều rộng cố định 20px */
+    width: 20px;
+    /* Căn giữa chữ bên trong */
+    text-align: center;
+}
